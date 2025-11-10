@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAME GEMINI V1 MVP</title>
+  <script>
+    // Exemplo mínimo de chamada à API segura
+    async function testarAPI() {
+      const payload = {
+        contents: [{ parts: [{ text: "Gere uma pergunta sobre o tema: energia solar" }] }]
+      };
+      const res = await fetch('/api/gemini', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      console.log('Resposta:', data);
+      document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</head>
+<body style="background:#111;color:white;font-family:sans-serif;padding:20px;">
+  <h1>GAME GEMINI V1 MVP</h1>
+  <p>Backend configurado para <strong>gemini-1.5-pro</strong></p>
+  <button onclick="testarAPI()">Testar API</button>
+  <pre id="output" style="margin-top:20px;background:#222;padding:10px;border-radius:8px;"></pre>
+</body>
+</html>
